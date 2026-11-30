@@ -18,6 +18,8 @@ if OUT.name == "tools":
     OUT = OUT.parent  # in the repository, the pages sit in the folder above tools/
 DRAFT = False  # True shows the "Draft for review" strip
 CONTACT = "stephen.lewis@nationaloffsetcouncil.uk"
+SITE_URL = "https://nationaloffsetcouncil.uk/"
+SHARE_IMAGE = SITE_URL + "assets/uknoc-share.png"  # the link-preview picture, drawn by tools/make_share_image.py
 REG_FORM = "https://forms.cloud.microsoft/e/Jwnrp5mxYh"  # Microsoft Forms: UK National Offset Council: register your interest
 OGL = "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
 GOV = {
@@ -226,6 +228,16 @@ HEAD = """<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>@@TITLE@@</title>
 <meta name="description" content="@@DESC@@">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="UK National Offset Council">
+<meta property="og:title" content="@@TITLE@@">
+<meta property="og:description" content="@@DESC@@">
+<meta property="og:url" content="@@URL@@">
+<meta property="og:image" content="@@SHARE_IMAGE@@">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="UK National Offset Council: an informal, independent forum on the UK Offset Policy for government, UK companies and overseas suppliers">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -509,7 +521,9 @@ LIVE = live_js()
 
 
 def page(name, title, desc, body, script=""):
-    html = HEAD.replace("@@TITLE@@", title).replace("@@DESC@@", desc).replace("@@CSS@@", CSS)
+    url = SITE_URL + ("" if name == "index.html" else name)
+    html = (HEAD.replace("@@TITLE@@", title).replace("@@DESC@@", desc).replace("@@URL@@", url)
+            .replace("@@SHARE_IMAGE@@", SHARE_IMAGE).replace("@@CSS@@", CSS))
     html += header(name) + "<main>\n" + body.strip() + "\n</main>\n" + FOOTER
     if script:
         html += "<script>\n" + script.strip() + "\n</script>\n"
