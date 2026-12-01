@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Build the UK National Offset Council (UK-NOC) website.
 
-Writes six pages next to this file:
-  index.html, uk-offset-policy.html, offset-green-book.html, papers.html, updates.html, news.html
+Writes seven pages next to this file:
+  index.html, uk-offset-policy.html, offset-green-book.html, defence-finance-strategy.html, papers.html, updates.html, news.html
 The emblem comes from assets/uknoc-mark.svg and assets/uknoc-seal.svg (drawn by tools/make_emblem.py).
 Edit this file, never the HTML, then run:  python3 build_noc.py
 The official updates come from data/gov_updates.json, which tools/gov_updates.py
@@ -33,6 +33,8 @@ GOV = {
     "nsbs": "https://www.gov.uk/government/publications/refresh-to-the-national-shipbuilding-strategy",
     "cas": "https://www.gov.uk/government/publications/combat-air-strategy-an-ambitious-vision-for-the-future",
     "dss": "https://www.gov.uk/government/publications/defence-space-strategy-operationalising-the-space-domain",
+    "dfis": "https://www.gov.uk/government/publications/the-defence-finance-and-investment-strategy",
+    "summit": "https://www.gov.uk/government/news/major-defence-investment-summit-brings-total-private-investment-into-uk-defence-this-year-to-16-billion",
 }
 
 CSS = r"""/* VOICE formal but relaxed: an independent forum's own site, calm and exact, nothing to sell
@@ -642,7 +644,7 @@ HOME = f"""
 <div class="three">
 <div><h3><a href="uk-offset-policy.html">The UK Offset Policy in brief</a></h3><p>The main points of the policy the Ministry of Defence published on 30 October 2026.</p></div>
 <div><h3><a href="offset-green-book.html">Offset and the Green Book</a></h3><p>How HM Treasury's appraisal principles are expected to shape the value of Offset projects.</p></div>
-<div><h3><a href="papers.html">All policy papers</a></h3><p>The Strategic Defence Review, the Defence Industrial Strategy, the Defence Investment Plan, and the land, sea, air and space strategies.</p></div>
+<div><h3><a href="papers.html">All policy papers</a></h3><p>The Strategic Defence Review, the Defence Industrial Strategy, the Defence Investment Plan, the Defence Finance and Investment Strategy, and the land, sea, air and space strategies.</p></div>
 </div>
 </div>
 </section>
@@ -821,6 +823,93 @@ GREEN = f"""
 </section>
 """
 
+# ------------------------------------- Defence Finance and Investment Strategy in brief
+# Approved by Stephen on 1 Dec 2026. Sources: the strategy (GOV['dfis']) and the MOD press release (GOV['summit']).
+DFIS_POINTS = [
+    ("Defence Investment Unit", "A new &ldquo;front door&rdquo; in the Ministry of Defence for investors, working with the Office for Investment. It has been set up and is starting work now."),
+    ("Defence Investment Roadmap", "A pipeline of investment opportunities in defence. The first edition is due in spring 2027."),
+    ("Defence Finance Charter", "A voluntary pledge, launched at the summit, for banks and other financial firms to judge each defence business on its own merits rather than excluding the whole sector."),
+    ("MoD Compliance Passport", "An MoD-checked record a company can show its bank. It covers the company's defence customers, contracts, and export-control and sanctions compliance, without revealing sensitive details. Due in spring 2027."),
+    ("Trusted Capital Framework", "Clearer rules on who may own or invest in defence businesses and where their money comes from. Guidance is due by summer 2027."),
+    ("Public finance", "A joint Treasury and MoD taskforce to drive delivery; more money for the British Business Bank, including a new £450 million venture debt product; and support for regional defence clusters."),
+]
+
+DFIS_ITEMS = [
+    "JPMorganChase: about £7.6 billion of UK transactions financed or facilitated, nearly half the total",
+    "National Wealth Fund and British Business Bank: up to £5 billion over four years",
+    "Citi: a £1.8 billion defence financing package for Ukraine, supporting exports of UK-made equipment",
+    "Bridgepoint: a partnership with the MoD worth at least £500 million",
+    "QinetiQ: a £250 million facility backed by UK Export Finance",
+]
+
+DFIS_QUESTIONS = [
+    "Could overseas suppliers use the Defence Investment Unit and the Roadmap to find UK investments that help meet their Offset commitments?",
+    "Would the Offset Authority give credit for those investments, given that Offset activity must be additional and linked to the Offset requirement?",
+    "How will the Trusted Capital Framework apply to investment by overseas defence companies?",
+]
+
+DFIS = f"""
+<section class="pagehead band" aria-labelledby="t">
+<div class="wrap">
+<p class="crumbs"><a href="index.html">Home</a> / <a href="papers.html">Policy papers</a></p>
+<h1 id="t">The Defence Finance and Investment Strategy in brief</h1>
+<p>On 1 December 2026, at the first Defence Investment Summit in London, the Ministry of Defence published the Defence Finance and Investment Strategy. It sets out how the Government wants private money to flow into UK defence alongside public spending, and aims to turn the £298 billion Defence Investment Plan into &ldquo;a clearer investment offer for the market&rdquo;. It was shaped by the Defence Investors' Advisory Group and more than 150 people from finance, industry and government.</p>
+<div class="btns"><a class="btn p" href="{GOV['dfis']}">Read the strategy on GOV.UK</a><a class="btn s" href="uk-offset-policy.html">The UK Offset Policy in brief</a></div>
+</div>
+</section>
+
+<section class="band sec" aria-labelledby="h-why">
+<div class="wrap split">
+<h2 id="h-why">Why it matters</h2>
+<div>
+<p>For years, many defence businesses, especially smaller ones, have said they struggled to open bank accounts, borrow or raise investment simply because they work in defence. In its 2025 Defence Industrial Strategy, the Government called for &ldquo;moving away from a world in which defence is seen as unethical&rdquo;.</p>
+<p>The new strategy openly acknowledges concerns about &ldquo;debanking&rdquo; and sets out practical steps to tackle them. The Ministry of Defence calls it the start of the most significant collaboration between UK Defence and private finance since the Second World War.</p>
+</div>
+</div>
+</section>
+
+<section class="band sec" aria-labelledby="h-does">
+<div class="wrap split">
+<div><h2 id="h-does">What the strategy does</h2><p class="intro">The main measures, with the dates the strategy gives.</p></div>
+<dl class="ruled short">
+{"".join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in DFIS_POINTS)}
+</dl>
+</div>
+</section>
+
+<section class="band sec" aria-labelledby="h-16bn">
+<div class="wrap split">
+<h2 id="h-16bn">The £16 billion headline</h2>
+<div>
+<p>The Ministry of Defence says £16 billion of private capital has been mobilised for UK defence and resilience over the past year, including loans and guarantees, with nearly £1 billion committed in the summit week. The largest items it names are:</p>
+<ul class="list">
+{"".join(f'<li>{i}</li>' for i in DFIS_ITEMS)}
+</ul>
+</div>
+</div>
+</section>
+
+<section class="band sec" aria-labelledby="h-offset">
+<div class="wrap split">
+<h2 id="h-offset">What it means for Offset</h2>
+<div>
+<p>The strategy does not mention Offset. But it welcomes &ldquo;trusted&rdquo; international investors, and its Roadmap arrives in spring 2027, around the time the UK Offset Policy starts to apply to selected purchases. That raises questions UK-NOC members may want to discuss:</p>
+<ul class="list">
+{"".join(f'<li>{q}</li>' for q in DFIS_QUESTIONS)}
+</ul>
+<div class="callout"><p><strong>A plain-English summary, not legal or investment advice.</strong> The <a href="{GOV['dfis']}">strategy</a> and the Ministry of Defence's <a href="{GOV['summit']}">press release</a> on GOV.UK are the authority.</p>{OGL_LINE}</div>
+</div>
+</div>
+</section>
+
+<section class="band tint" aria-labelledby="h-talk">
+<div class="wrap split">
+<h2 id="h-talk">Talk it through</h2>
+<div><p>Discuss what it means for Offset with others working on it at UK-NOC meetings.</p><div class="btns"><a class="btn d" href="index.html#register">Register your interest</a></div></div>
+</div>
+</section>
+"""
+
 # --------------------------------------------------------------- papers page
 PAPERS = [
     ("UK Offset", [
@@ -838,6 +927,9 @@ PAPERS = [
          "The defence sector plan of the UK's Modern Industrial Strategy.", None),
         ("The Defence Investment Plan", "dip", "Ministry of Defence, 30 June 2026",
          "The major investment choices for UK Defence, backed by £298 billion over four years.", None),
+        ("The Defence Finance and Investment Strategy", "dfis", "Ministry of Defence, 1 December 2026",
+         "How the Government will draw private finance and investment into UK defence, alongside public spending.",
+         ("The Defence Finance and Investment Strategy in brief", "defence-finance-strategy.html")),
         ("UK Defence Footprint 2026", "footprint", "Ministry of Defence, 27 October 2026",
          "The Ministry of Defence's report on its spending with UK industry and the jobs it supports.", None),
     ]),
@@ -922,12 +1014,14 @@ if __name__ == "__main__":
     (OUT / "CNAME").write_text("nationaloffsetcouncil.uk\n", encoding="utf-8")
     (OUT / "robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: https://nationaloffsetcouncil.uk/sitemap.xml\n", encoding="utf-8")
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        + "".join(f"  <url><loc>https://nationaloffsetcouncil.uk/{u}</loc></url>\n" for u in ("", "updates.html", "news.html", "uk-offset-policy.html", "offset-green-book.html", "papers.html"))
+        + "".join(f"  <url><loc>https://nationaloffsetcouncil.uk/{u}</loc></url>\n" for u in ("", "updates.html", "news.html", "uk-offset-policy.html", "offset-green-book.html", "defence-finance-strategy.html", "papers.html"))
         + "</urlset>\n", encoding="utf-8")
     page("uk-offset-policy.html", "The UK Offset Policy in brief | UK-NOC",
          "The main points of the UK Offset Policy published by the Ministry of Defence on 30 October 2026.", POLICY)
     page("offset-green-book.html", "Offset and the Green Book | UK-NOC",
          "How HM Treasury's Green Book principles are expected to shape the value of UK Offset projects.", GREEN)
+    page("defence-finance-strategy.html", "The Defence Finance and Investment Strategy in brief | UK-NOC",
+         "The main points of the Defence Finance and Investment Strategy published by the Ministry of Defence on 1 December 2026, and what it may mean for Offset.", DFIS)
     page("papers.html", "Policy papers | UK-NOC",
          "Official documents on UK Offset, defence and industry, and the land, sea, air and space strategies.", PAPERS_BODY)
     page("updates.html", "Official updates | UK-NOC",
