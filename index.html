@@ -76,6 +76,7 @@ nav a.navreg:hover{filter:brightness(1.07)}
 .ttl h1{margin:0}
 .lede,.pagehead p{font-size:19px;line-height:1.6;color:#d9eaed;max-width:40em}
 .when{font-weight:600;color:#fff;margin:6px 0 26px;padding-left:14px;border-left:4px solid var(--ovs)}
+.hero .when a{color:#fff;text-decoration-color:var(--ovs);text-decoration-thickness:2px}
 .pagehead{padding-bottom:clamp(40px,5vw,72px)}
 .pagehead h1{max-width:18em}
 .pagehead .btns{margin-top:26px}
@@ -196,6 +197,21 @@ form .btn,.regcard .btn{background:var(--ovs);color:#1d1600;justify-self:start}
 .status{border:1px solid var(--rule2);border-radius:8px;padding:12px 14px;background:var(--panel);font-size:15px;margin:0}
 .status[hidden]{display:none}
 .small{font-size:15px;color:var(--muted)}
+/* forthcoming events (1 Dec 2026): the next meeting as a notice card, the date large on the left, the letter on the right */
+.event{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);border:1px solid var(--rule2);border-radius:10px;overflow:hidden;background:var(--panel2)}
+.ev-when{background:var(--panel);padding:clamp(22px,3vw,34px);border-right:1px solid var(--rule)}
+.ev-kind{font:600 13px/1.4 Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.ev-date{font:700 clamp(36px,3.8vw,50px)/1.05 Newsreader,Georgia,serif;color:var(--ovs);margin:0 0 8px}
+.ev-tbc{font-weight:600;color:var(--ink);margin:0}
+.ev-where{margin:24px 0 0;padding-top:18px;border-top:1px solid var(--rule);display:grid;gap:14px}
+.ev-where dt{font-size:14px;color:var(--muted)}
+.ev-where dd{color:var(--ink)}
+.ev-body{padding:clamp(22px,3vw,34px)}
+.ev-body h3{font-size:clamp(24px,2.4vw,30px);margin-bottom:18px}
+.ev-body p{max-width:42em}
+.ev-sign{font-weight:600;color:var(--ink)}
+.ev-join{margin:20px 0 0;padding-top:16px;border-top:1px solid var(--rule);font-size:15px;color:var(--muted)}
+@media(max-width:760px){.event{grid-template-columns:minmax(0,1fr)}.ev-when{border-right:0;border-bottom:1px solid var(--rule)}}
 footer{background:var(--foot);color:#f1f7f8;border-top:1px solid rgba(255,255,255,.1)}
 footer .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px 48px}
 footer p{margin:0 0 6px;color:#d6e7ea}
@@ -212,7 +228,7 @@ a[href^="mailto:"]{overflow-wrap:anywhere}
 <body id="top">
 <header class="top">
 <a class="mark" href="#top" aria-label="UK-NOC home"><svg class="mk0" aria-hidden="true" focusable="false" viewBox="0 0 120 120"><circle cx="60" cy="60" r="27" fill="#eef5f6"/><circle cx="60" cy="60" r="19" fill="none" stroke="#0b4a55" stroke-opacity=".25" stroke-width="1.4"/><path d="M26.12,33.53 A43,43 0 0 1 93.88,33.53" fill="none" stroke="#8ab4ff" stroke-width="15"/><path d="M99.87,43.89 A43,43 0 0 1 65.98,102.58" fill="none" stroke="#ff8f6b" stroke-width="15"/><path d="M54.02,102.58 A43,43 0 0 1 20.13,43.89" fill="none" stroke="#ffcf5c" stroke-width="15"/></svg><span class="mk"><span class="mk1">UK-NOC</span><span class="mk2">UK National Offset Council</span></span></a>
-<nav aria-label="Sections"><a href="#about">About</a><a href="#who">Who it is for</a><a href="#how">How it works</a><a href="updates.html">Updates</a><a href="news.html">News</a><a href="papers.html">Policy papers</a><a class="navreg" href="#register">Register</a></nav>
+<nav aria-label="Sections"><a href="#events">Events</a><a href="#about">About</a><a href="#who">Who it is for</a><a href="#how">How it works</a><a href="updates.html">Updates</a><a href="news.html">News</a><a href="papers.html">Policy papers</a><a class="navreg" href="#register">Register</a></nav>
 </header>
 <main>
 <section class="hero band" aria-labelledby="t">
@@ -220,7 +236,7 @@ a[href^="mailto:"]{overflow-wrap:anywhere}
 <div class="ttl"><svg class="seal" aria-hidden="true" focusable="false" viewBox="0 0 240 240"><defs><path id="sealtop" d="M31.55,148.74 A93,93 0 1 1 208.45,148.74"/><path id="sealbot" d="M36.27,176.48 A101,101 0 0 0 203.73,176.48"/></defs><circle cx="120" cy="120" r="118" fill="#0b4a55"/><circle cx="120" cy="120" r="113" fill="none" stroke="#ffcf5c" stroke-width="1.6"/><circle cx="120" cy="120" r="82" fill="#0d3a43" stroke="#ffcf5c" stroke-width="1.6"/><text font-family="Newsreader,Georgia,serif" font-weight="700" font-size="14.6" letter-spacing="1.9" fill="#f4f8f8"><textPath href="#sealtop" startOffset="50%" text-anchor="middle">UK NATIONAL OFFSET COUNCIL</textPath></text><text font-family="Newsreader,Georgia,serif" font-weight="700" font-size="13" letter-spacing="4" fill="#f4f8f8"><textPath href="#sealbot" startOffset="50%" text-anchor="middle">LONDON</textPath></text><circle cx="34.35" cy="165.54" r="3.1" fill="#ffcf5c"/><circle cx="41.53" cy="177.02" r="3.1" fill="#ff8f6b"/><circle cx="50.22" cy="187.38" r="3.1" fill="#8ab4ff"/><circle cx="205.65" cy="165.54" r="3.1" fill="#8ab4ff"/><circle cx="198.47" cy="177.02" r="3.1" fill="#ff8f6b"/><circle cx="189.78" cy="187.38" r="3.1" fill="#ffcf5c"/><circle cx="120" cy="120" r="40" fill="#eef5f6"/><path d="M74.30,84.29 A58,58 0 0 1 165.70,84.29" fill="none" stroke="#8ab4ff" stroke-width="14"/><path d="M173.78,98.27 A58,58 0 0 1 128.07,177.44" fill="none" stroke="#ff8f6b" stroke-width="14"/><path d="M111.93,177.44 A58,58 0 0 1 66.22,98.27" fill="none" stroke="#ffcf5c" stroke-width="14"/><text x="120" y="126.5" text-anchor="middle" font-family="Newsreader,Georgia,serif" font-weight="700" font-size="18.5" fill="#0b4a55">UK-NOC</text></svg><h1 id="t">UK National Offset Council</h1></div>
 <div class="txt">
 <p class="lede">An informal gathering in central London for people with an interest in UK Offset and the UK Offset Policy: officials from the Ministry of Defence and other government departments, UK companies and overseas suppliers. Each meeting is half a day, free to attend, and brings industry and government together on how Offset works in practice.</p>
-<p class="when">Meetings are held quarterly whenever possible.</p>
+<p class="when">Meetings are held quarterly whenever possible. <a href="#events">The first will be in early 2027, hosted by Bird &amp; Bird.</a></p>
 </div>
 <aside class="fig newsbox" aria-labelledby="h-latest">
 <div class="nb-head"><h2 id="h-latest">Latest news</h2><p class="nb-key"><span class="ukpill">UK</span>UK news is highlighted</p></div>
@@ -228,6 +244,33 @@ a[href^="mailto:"]{overflow-wrap:anywhere}
 <p class="nb-more"><a href="updates.html">Official MOD updates</a><a href="news.html">All Offset news</a></p>
 </aside>
 <div class="act btns"><a class="btn p" href="#register">Register your interest</a><a class="btn s" href="#register">Offer a venue</a></div>
+</div>
+</section>
+
+<section class="band tint" id="events" aria-labelledby="h-events">
+<div class="wrap">
+<h2 id="h-events">Forthcoming events</h2>
+<article class="event" aria-labelledby="h-ev1">
+<div class="ev-when">
+<p class="ev-kind">Inaugural meeting</p>
+<p class="ev-date">Early 2027</p>
+<p class="ev-tbc">Date and times to follow</p>
+<dl class="ev-where">
+<div><dt>Venue</dt><dd>Bird &amp; Bird<br>12 New Fetter Lane, London EC4A 1JP</dd></div>
+<div><dt>Getting there</dt><dd>A few minutes&#x27; walk from Chancery Lane Underground station (Central line).</dd></div>
+</dl>
+</div>
+<div class="ev-body">
+<h3 id="h-ev1">The first meeting of the UK National Offset Council, hosted by Bird &amp; Bird</h3>
+<p>Dear members,</p>
+<p>We are pleased to announce that the inaugural meeting of the UK National Offset Council will be held in early 2027 at the offices of Bird &amp; Bird, 12 New Fetter Lane, London EC4A 1JP.</p>
+<p>Bird &amp; Bird is an international law firm, established in London in 1846, with more than 1,600 lawyers in over 30 offices worldwide. Its Defence &amp; Security team has advised on defence matters for more than 20 years. It works as one international team on multinational programmes, cross-border collaborations and market entry, covering defence procurement, export controls, intellectual property and classified information. We are very grateful to Bird &amp; Bird for hosting us.</p>
+<p>We will send you the date and times by email as soon as they are confirmed.</p>
+<p>We look forward to seeing you.</p>
+<p class="ev-sign">Stephen Lewis, Organiser</p>
+<p class="ev-join">Not yet a member? <a href="#register">Register your interest</a> to receive the invitation.</p>
+</div>
+</article>
 </div>
 </section>
 

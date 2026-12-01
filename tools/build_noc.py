@@ -4,6 +4,7 @@
 Writes seven pages next to this file:
   index.html, uk-offset-policy.html, offset-green-book.html, defence-finance-strategy.html, papers.html, updates.html, news.html
 The emblem comes from assets/uknoc-mark.svg and assets/uknoc-seal.svg (drawn by tools/make_emblem.py).
+The next meeting, shown in "Forthcoming events" on the home page, is set in EVENTS below.
 Edit this file, never the HTML, then run:  python3 build_noc.py
 The official updates come from data/gov_updates.json, which tools/gov_updates.py
 refreshes from GOV.UK (the GitHub Action "Official updates from GOV.UK" runs both).
@@ -91,6 +92,7 @@ nav a.navreg:hover{filter:brightness(1.07)}
 .ttl h1{margin:0}
 .lede,.pagehead p{font-size:19px;line-height:1.6;color:#d9eaed;max-width:40em}
 .when{font-weight:600;color:#fff;margin:6px 0 26px;padding-left:14px;border-left:4px solid var(--ovs)}
+.hero .when a{color:#fff;text-decoration-color:var(--ovs);text-decoration-thickness:2px}
 .pagehead{padding-bottom:clamp(40px,5vw,72px)}
 .pagehead h1{max-width:18em}
 .pagehead .btns{margin-top:26px}
@@ -211,6 +213,21 @@ form .btn,.regcard .btn{background:var(--ovs);color:#1d1600;justify-self:start}
 .status{border:1px solid var(--rule2);border-radius:8px;padding:12px 14px;background:var(--panel);font-size:15px;margin:0}
 .status[hidden]{display:none}
 .small{font-size:15px;color:var(--muted)}
+/* forthcoming events (1 Dec 2026): the next meeting as a notice card, the date large on the left, the letter on the right */
+.event{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);border:1px solid var(--rule2);border-radius:10px;overflow:hidden;background:var(--panel2)}
+.ev-when{background:var(--panel);padding:clamp(22px,3vw,34px);border-right:1px solid var(--rule)}
+.ev-kind{font:600 13px/1.4 Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.ev-date{font:700 clamp(36px,3.8vw,50px)/1.05 Newsreader,Georgia,serif;color:var(--ovs);margin:0 0 8px}
+.ev-tbc{font-weight:600;color:var(--ink);margin:0}
+.ev-where{margin:24px 0 0;padding-top:18px;border-top:1px solid var(--rule);display:grid;gap:14px}
+.ev-where dt{font-size:14px;color:var(--muted)}
+.ev-where dd{color:var(--ink)}
+.ev-body{padding:clamp(22px,3vw,34px)}
+.ev-body h3{font-size:clamp(24px,2.4vw,30px);margin-bottom:18px}
+.ev-body p{max-width:42em}
+.ev-sign{font-weight:600;color:var(--ink)}
+.ev-join{margin:20px 0 0;padding-top:16px;border-top:1px solid var(--rule);font-size:15px;color:var(--muted)}
+@media(max-width:760px){.event{grid-template-columns:minmax(0,1fr)}.ev-when{border-right:0;border-bottom:1px solid var(--rule)}}
 footer{background:var(--foot);color:#f1f7f8;border-top:1px solid rgba(255,255,255,.1)}
 footer .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px 48px}
 footer p{margin:0 0 6px;color:#d6e7ea}
@@ -265,7 +282,7 @@ def emblem(name, cls):
 MARK = emblem("uknoc-mark.svg", "mk0")  # the seal's middle: three seats round one table
 SEAL = emblem("uknoc-seal.svg", "seal")  # the Council seal, beside the title on the home page
 
-NAV = [("About", "#about"), ("Who it is for", "#who"), ("How it works", "#how"),
+NAV = [("Events", "#events"), ("About", "#about"), ("Who it is for", "#who"), ("How it works", "#how"),
        ("Updates", "updates.html"), ("News", "news.html"), ("Policy papers", "papers.html"), ("Register", "#register")]
 
 
@@ -557,6 +574,71 @@ TABLE_SVG = (
     '</g>\n</svg>'
 )
 
+# ---------------------------------------------------------------- forthcoming events
+# Stephen asked on 1 Dec 2026 for a lasting area on the home page for forthcoming events, between the
+# introduction and the rest of the page. It shows the first entry in EVENTS, so keep the next meeting first.
+# When the date is confirmed, fill in "date" (and "time"); after the meeting, remove the entry or replace it
+# with the next one. With no entries, the area says the next meeting will be announced here.
+# The Capital Offset Services site carries the same notice (EVENTS in its tools/build.py): change both.
+EVENTS = [
+    dict(
+        kind="Inaugural meeting",
+        date="",  # e.g. "Thursday 4 February 2027"; leave empty until it is confirmed
+        when="Early 2027",  # shown while there is no date
+        time="",  # e.g. "9.30am to 1pm, then networking"
+        hero="The first will be in early 2027, hosted by Bird & Bird.",  # the line under the introduction
+        venue="Bird & Bird",
+        address="12 New Fetter Lane, London EC4A 1JP",
+        travel="A few minutes' walk from Chancery Lane Underground station (Central line).",
+        title="The first meeting of the UK National Offset Council, hosted by Bird & Bird",
+        letter=[
+            "Dear members,",
+            "We are pleased to announce that the inaugural meeting of the UK National Offset Council will be held in early 2027 at the offices of Bird & Bird, 12 New Fetter Lane, London EC4A 1JP.",
+            "Bird & Bird is an international law firm, established in London in 1846, with more than 1,600 lawyers in over 30 offices worldwide. Its Defence & Security team has advised on defence matters for more than 20 years. It works as one international team on multinational programmes, cross-border collaborations and market entry, covering defence procurement, export controls, intellectual property and classified information. We are very grateful to Bird & Bird for hosting us.",
+            "We will send you the date and times by email as soon as they are confirmed.",
+            "We look forward to seeing you.",
+        ],
+        sign="Stephen Lewis, Organiser",
+    ),
+]
+
+
+def events_section():
+    if not EVENTS:
+        inner = '<p class="intro">The next meeting will be announced here, and by email to members.</p>'
+    else:
+        ev = EVENTS[0]
+        tbc = "" if ev["date"] else '<p class="ev-tbc">Date and times to follow</p>'
+        time = f'<p class="ev-tbc">{escape(ev["time"])}</p>' if ev.get("time") else ""
+        letter = "\n".join(f"<p>{escape(p)}</p>" for p in ev["letter"])
+        inner = f"""<article class="event" aria-labelledby="h-ev1">
+<div class="ev-when">
+<p class="ev-kind">{escape(ev["kind"])}</p>
+<p class="ev-date">{escape(ev["date"] or ev["when"])}</p>
+{tbc}{time}
+<dl class="ev-where">
+<div><dt>Venue</dt><dd>{escape(ev["venue"])}<br>{escape(ev["address"])}</dd></div>
+<div><dt>Getting there</dt><dd>{escape(ev["travel"])}</dd></div>
+</dl>
+</div>
+<div class="ev-body">
+<h3 id="h-ev1">{escape(ev["title"])}</h3>
+{letter}
+<p class="ev-sign">{escape(ev["sign"])}</p>
+<p class="ev-join">Not yet a member? <a href="#register">Register your interest</a> to receive the invitation.</p>
+</div>
+</article>"""
+    return f"""<section class="band tint" id="events" aria-labelledby="h-events">
+<div class="wrap">
+<h2 id="h-events">Forthcoming events</h2>
+{inner}
+</div>
+</section>"""
+
+
+EVENTS_SECTION = events_section()
+NEXT_LINE = f' <a href="#events">{escape(EVENTS[0]["hero"])}</a>' if EVENTS else ""
+
 # ---------------------------------------------------------------- home page
 HOME = f"""
 <section class="hero band" aria-labelledby="t">
@@ -564,12 +646,14 @@ HOME = f"""
 <div class="ttl">{SEAL}<h1 id="t">UK National Offset Council</h1></div>
 <div class="txt">
 <p class="lede">An informal gathering in central London for people with an interest in UK Offset and the UK Offset Policy: officials from the Ministry of Defence and other government departments, UK companies and overseas suppliers. Each meeting is half a day, free to attend, and brings industry and government together on how Offset works in practice.</p>
-<p class="when">Meetings are held quarterly whenever possible.</p>
+<p class="when">Meetings are held quarterly whenever possible.{NEXT_LINE}</p>
 </div>
 {NEWSBOX}
 <div class="act btns"><a class="btn p" href="#register">Register your interest</a><a class="btn s" href="#register">Offer a venue</a></div>
 </div>
 </section>
+
+{EVENTS_SECTION}
 
 <section class="band sec" id="about" aria-labelledby="h-about">
 <div class="wrap split">
