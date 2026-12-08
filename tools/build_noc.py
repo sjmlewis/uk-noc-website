@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Build the UK National Offset Council (UK-NOC) website.
 
-Writes seven pages next to this file:
-  index.html, uk-offset-policy.html, offset-green-book.html, defence-finance-strategy.html, papers.html, updates.html, news.html
+Writes eight pages next to this file:
+  index.html, uk-offset-policy.html, offset-green-book.html, defence-finance-strategy.html, early-market-engagement.html,
+  papers.html, updates.html, news.html
 The emblem comes from assets/uknoc-mark.svg and assets/uknoc-seal.svg (drawn by tools/make_emblem.py).
 The next meeting, shown in "Forthcoming events" on the home page, is set in EVENTS below.
 Edit this file, never the HTML, then run:  python3 build_noc.py
@@ -36,6 +37,8 @@ GOV = {
     "dss": "https://www.gov.uk/government/publications/defence-space-strategy-operationalising-the-space-domain",
     "dfis": "https://www.gov.uk/government/publications/the-defence-finance-and-investment-strategy",
     "summit": "https://www.gov.uk/government/news/major-defence-investment-summit-brings-total-private-investment-into-uk-defence-this-year-to-16-billion",
+    "eme": "https://assets.publishing.service.gov.uk/media/6b17e8f18265074ba5ae2512/Early_Market_Engagement__EME__Playbook.pdf",
+    "eme_news": "https://www.gov.uk/government/news/national-armaments-publishes-early-market-engagement-playbook",
 }
 
 CSS = r"""/* VOICE formal but relaxed: an independent forum's own site, calm and exact, nothing to sell
@@ -728,7 +731,7 @@ HOME = f"""
 <div class="three">
 <div><h3><a href="uk-offset-policy.html">The UK Offset Policy in brief</a></h3><p>The main points of the policy the Ministry of Defence published on 30 October 2026.</p></div>
 <div><h3><a href="offset-green-book.html">Offset and the Green Book</a></h3><p>How HM Treasury's appraisal principles are expected to shape the value of Offset projects.</p></div>
-<div><h3><a href="papers.html">All policy papers</a></h3><p>The Strategic Defence Review, the Defence Industrial Strategy, the Defence Investment Plan, the Defence Finance and Investment Strategy, and the land, sea, air and space strategies.</p></div>
+<div><h3><a href="papers.html">All policy papers</a></h3><p>The Strategic Defence Review, the Defence Industrial Strategy, the Defence Investment Plan, the Defence Finance and Investment Strategy, the Early Market Engagement Playbook, and the land, sea, air and space strategies.</p></div>
 </div>
 </div>
 </section>
@@ -994,6 +997,111 @@ DFIS = f"""
 </section>
 """
 
+# ------------------------------------- Early Market Engagement Playbook in brief
+# Drafted 8 Dec 2026 for Stephen's approval. Sources: the playbook (GOV['eme']) and the MOD news story (GOV['eme_news']).
+# The same wording appears on the Capital Services site (early-market-engagement.html in its tools/build.py).
+EME_HOW = [
+    ("It starts with a problem", "A capability gap or idea is raised as a Problem Statement, usually by Military Strategic Headquarters. The playbook calls the refining of that statement &ldquo;the earliest and most impactful point for industry insight&rdquo;."),
+    ("Options", "Once National Armaments accepts the problem and gives it priority, an Options Development Team looks at possible approaches and talks to industry in a targeted way, coordinated by CA EME."),
+    ("It stops at procurement", "When a requirement or route to market starts to emerge, early engagement ends and Preliminary Market Engagement, which the Procurement Act 2023 regulates, takes over."),
+    ("Other routes", "Industry days run by the Front Line Commands and Military Strategic Headquarters also count as early engagement. Smaller or urgent needs that follow the shorter change-request route are less likely to involve it."),
+    ("Planned next", "An Industry Guide, a guide for Ministry of Defence staff, and a published forecast of industry engagement events. The full service is to be rolled out across 2026, 2027 and beyond."),
+]
+
+EME_RULES = [
+    ("No advantage", "Taking part gives no advantage in any later competition. It does not commit the Ministry of Defence to buy, or a company to supply."),
+    ("Fair access", "Everyone gets the same information. Where places are limited, participants are chosen against clear criteria, and summaries without sensitive content are shared beyond the room, so anything you say that is not sensitive may reach the rest of industry."),
+    ("Security", "Meetings are held at the lowest classification that still allows a useful conversation. Some run up to SECRET and may need security clearances or a cleared environment."),
+    ("Intellectual property", "Whether to share it is always the owner's decision. CA EME may use legal tools that set confidentiality, IP and data-handling terms in advance."),
+    ("What Defence asks", "Explore the problem rather than pitch a product, give your expertise without expecting an immediate return, and say plainly what will not work. The playbook values firms that show an approach is unaffordable or undeliverable as much as those that bring a solution."),
+]
+
+EME_MAILBOX = "DefComrcl-Early-Market-Engmt@mod.gov.uk"
+EME_ROUTES = [
+    "The Defence Industrial Joint Council and its Communications Forum",
+    "The Defence Office for Small Business Growth, for SMEs",
+    "Trade associations, which help find and nominate participants",
+    f'The Coordinating Authority itself, by email to <a href="mailto:{EME_MAILBOX}">{EME_MAILBOX}</a>',
+]
+
+EME_QUESTIONS = [
+    "Will overseas suppliers take part in early engagement, and on what terms? The playbook does not say.",
+    "Could early sight of a Problem Statement help overseas suppliers and UK companies form partnerships sooner, well before any competition?",
+    "How will the weight early engagement gives to UK intellectual property and supply-chain resilience sit alongside the value the Offset Authority gives to Offset projects?",
+]
+
+EME = f"""
+<section class="pagehead band" aria-labelledby="t">
+<div class="wrap">
+<p class="crumbs"><a href="index.html">Home</a> / <a href="papers.html">Policy papers</a></p>
+<h1 id="t">The Early Market Engagement Playbook in brief</h1>
+<p>On 8 December 2026 the Ministry of Defence published the Defence Early Market Engagement Playbook. It explains how Defence will talk to industry about a military problem before it sets a requirement or launches a competition, so that companies of every size, including SMEs and firms new to defence, can help shape Defence's early decisions on capability. It was written with industry, through the Defence Industrial Joint Council and ADS, the trade association.</p>
+<div class="btns"><a class="btn p" href="{GOV['eme']}">Read the playbook on GOV.UK</a><a class="btn s" href="uk-offset-policy.html">The UK Offset Policy in brief</a></div>
+</div>
+</section>
+
+<section class="band sec" aria-labelledby="h-why">
+<div class="wrap split">
+<h2 id="h-why">Why it matters</h2>
+<div>
+<p>Early engagement is not new, but the playbook admits Defence has not applied it consistently. It now makes early engagement a planned step in how the Ministry of Defence develops capability, with one set of rules for everyone: the same information and the same opportunity. Its motto is &ldquo;Engage Early. Prepare Better. Deliver Faster.&rdquo;</p>
+<p>It also delivers a promise made in the 2025 Defence Industrial Strategy: a Coordinating Authority for Early Market Engagement (CA EME), now set up in National Armaments, to coordinate engagement, set best practice and give industry earlier sight of what Defence needs. The playbook says Defence must reach all of industry, including SMEs and new entrants, and lower the barriers that stop them engaging early.</p>
+</div>
+</div>
+</section>
+
+<section class="band sec" aria-labelledby="h-how">
+<div class="wrap split">
+<div><h2 id="h-how">How it works</h2><p class="intro">Where early engagement sits in the Ministry of Defence's process for developing capability.</p></div>
+<dl class="ruled short">
+{"".join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in EME_HOW)}
+</dl>
+</div>
+</section>
+
+<section class="band sec" aria-labelledby="h-rules">
+<div class="wrap split">
+<h2 id="h-rules">The ground rules</h2>
+<dl class="ruled short">
+{"".join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in EME_RULES)}
+</dl>
+</div>
+</section>
+
+<section class="band sec" aria-labelledby="h-join">
+<div class="wrap split">
+<h2 id="h-join">How to take part</h2>
+<div>
+<p>The playbook names four routes in today:</p>
+<ul class="list">
+{"".join(f'<li>{r}</li>' for r in EME_ROUTES)}
+</ul>
+<p>It accepts that no invitation list is ever complete. If you think your company should have been in the room, it asks you to say so.</p>
+</div>
+</div>
+</section>
+
+<section class="band sec" aria-labelledby="h-offset">
+<div class="wrap split">
+<h2 id="h-offset">What it means for Offset</h2>
+<div>
+<p>The playbook does not mention Offset. But it says Defence Reform brings &ldquo;Innovation and International&rdquo; into early engagement, so capability decisions weigh export potential, the use of UK intellectual property and supply-chain resilience, not only military effectiveness. And because early engagement comes before any requirement, it is where many future large purchases first take shape, including some the UK Offset Policy will apply to. That raises questions UK-NOC members may want to discuss:</p>
+<ul class="list">
+{"".join(f'<li>{q}</li>' for q in EME_QUESTIONS)}
+</ul>
+<div class="callout"><p><strong>A plain-English summary, not legal advice.</strong> The <a href="{GOV['eme']}">playbook</a> and the Ministry of Defence's <a href="{GOV['eme_news']}">news story</a> on GOV.UK are the authority.</p>{OGL_LINE}</div>
+</div>
+</div>
+</section>
+
+<section class="band tint" aria-labelledby="h-talk">
+<div class="wrap split">
+<h2 id="h-talk">Talk it through</h2>
+<div><p>Discuss what early engagement means for Offset with others working on it at UK-NOC meetings.</p><div class="btns"><a class="btn d" href="index.html#register">Register your interest</a></div></div>
+</div>
+</section>
+"""
+
 # --------------------------------------------------------------- papers page
 PAPERS = [
     ("UK Offset", [
@@ -1014,6 +1122,9 @@ PAPERS = [
         ("The Defence Finance and Investment Strategy", "dfis", "Ministry of Defence, 1 December 2026",
          "How the Government will draw private finance and investment into UK defence, alongside public spending.",
          ("The Defence Finance and Investment Strategy in brief", "defence-finance-strategy.html")),
+        ("Defence Early Market Engagement Playbook", "eme", "Ministry of Defence, 8 December 2026",
+         "How Defence will involve industry in shaping capability problems before it sets requirements or launches competitions.",
+         ("The Early Market Engagement Playbook in brief", "early-market-engagement.html")),
         ("UK Defence Footprint 2026", "footprint", "Ministry of Defence, 27 October 2026",
          "The Ministry of Defence's report on its spending with UK industry and the jobs it supports.", None),
     ]),
@@ -1098,7 +1209,7 @@ if __name__ == "__main__":
     (OUT / "CNAME").write_text("nationaloffsetcouncil.uk\n", encoding="utf-8")
     (OUT / "robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: https://nationaloffsetcouncil.uk/sitemap.xml\n", encoding="utf-8")
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        + "".join(f"  <url><loc>https://nationaloffsetcouncil.uk/{u}</loc></url>\n" for u in ("", "updates.html", "news.html", "uk-offset-policy.html", "offset-green-book.html", "defence-finance-strategy.html", "papers.html"))
+        + "".join(f"  <url><loc>https://nationaloffsetcouncil.uk/{u}</loc></url>\n" for u in ("", "updates.html", "news.html", "uk-offset-policy.html", "offset-green-book.html", "defence-finance-strategy.html", "early-market-engagement.html", "papers.html"))
         + "</urlset>\n", encoding="utf-8")
     page("uk-offset-policy.html", "The UK Offset Policy in brief | UK-NOC",
          "The main points of the UK Offset Policy published by the Ministry of Defence on 30 October 2026.", POLICY)
@@ -1106,6 +1217,8 @@ if __name__ == "__main__":
          "How HM Treasury's Green Book principles are expected to shape the value of UK Offset projects.", GREEN)
     page("defence-finance-strategy.html", "The Defence Finance and Investment Strategy in brief | UK-NOC",
          "The main points of the Defence Finance and Investment Strategy published by the Ministry of Defence on 1 December 2026, and what it may mean for Offset.", DFIS)
+    page("early-market-engagement.html", "The Early Market Engagement Playbook in brief | UK-NOC",
+         "The main points of the Early Market Engagement Playbook published by the Ministry of Defence on 8 December 2026: how industry can help shape problems before requirements are set, and what it may mean for Offset.", EME)
     page("papers.html", "Policy papers | UK-NOC",
          "Official documents on UK Offset, defence and industry, and the land, sea, air and space strategies.", PAPERS_BODY)
     page("updates.html", "Official updates | UK-NOC",
