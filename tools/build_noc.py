@@ -39,6 +39,11 @@ GOV = {
     "summit": "https://www.gov.uk/government/news/major-defence-investment-summit-brings-total-private-investment-into-uk-defence-this-year-to-16-billion",
     "eme": "https://assets.publishing.service.gov.uk/media/6b17e8f18265074ba5ae2512/Early_Market_Engagement__EME__Playbook.pdf",
     "eme_news": "https://www.gov.uk/government/news/national-armaments-publishes-early-market-engagement-playbook",
+    "ide": "https://www.gov.uk/government/publications/international-defence-expenditure-2026",
+    "regional": "https://www.gov.uk/government/statistics/mod-regional-expenditure-statistics-with-industry-202526/mod-regional-expenditure-with-industry-202526",
+    "tic": "https://www.gov.uk/government/statistics/mod-trade-industry-and-contracts-2026/mod-trade-industry-and-contracts-2026",
+    "offset_news": "https://www.gov.uk/government/news/defence-contracts-to-prioritise-british-jobs-and-skills",
+    "british_business": "https://ukdefencejournal.org.uk/uk-working-on-definition-of-a-british-business-with-industry/",
 }
 
 CSS = r"""/* VOICE formal but relaxed: an independent forum's own site, calm and exact, nothing to sell
@@ -1102,6 +1107,120 @@ EME = f"""
 </section>
 """
 
+# --------------------------------------- How much UK defence money goes abroad
+# Drafted 10 Dec 2026 for Stephen's approval, from three MOD statistics releases. The same facts appear on the
+# Capital Services site (uk-defence-spending.html in its tools/build.py), which ends with its own contact band.
+SPEND_HEADLINE = [
+    ("UK defence spending in 2026", "$110.3 billion, or 2.56% of GDP, up from 2.32% in 2025. That makes the UK NATO's third-largest defence spender, after the United States and Germany. NATO estimate, in US dollars at 2026 prices."),
+    ("Where it is heading", "At the 2025 Hague Summit, NATO allies agreed to spend at least 3.5% of GDP on defence by 2035."),
+    ("Equipment", "37% of UK defence spending went on equipment in 2026, up from 24% in 2020."),
+    ("Spending with industry", "The Ministry of Defence spent £40.4 billion with industry and commerce in 2025/26."),
+    ("Spent outside the UK", "15% of that, or roughly £6 billion by our calculation from the Ministry of Defence's figures. The other 85% was spent with industry in the UK."),
+]
+SPEND_ABROAD = [
+    ("US Foreign Military Sales", "£744 million, £121 million more than the year before. The largest items were Chinook (£238 million) and Apache (£106 million)."),
+    ("Payments to foreign governments", "£1.5 billion. The Ministry of Defence's contracts statistics also show £919 million paid to the US Government and £358 million to the US Treasury, mainly for F-35 and Trident under international collaborative agreements."),
+    ("Equipment from overseas industry", "£1.7 billion, 43% of the Ministry of Defence's spending with overseas industry."),
+]
+SPEND_CONC = [
+    ("Ten largest suppliers", "40% of the Ministry of Defence's £43.4 billion procurement spending."),
+    ("Without competition", "47% of payments, and 51% of new contracts by number."),
+]
+SPEND_QUESTIONS = [
+    "How much of the roughly £6 billion spent outside the UK each year falls within the UK Offset Policy, which applies to overseas defence contracts worth £50 million or more?",
+    "When will the policy apply to suppliers registered in the UK but with a significant part of their contract value, production or value creation overseas, as section 2.1.1 allows?",
+    "As spending rises towards 3.5% of GDP, how much more will the UK buy from abroad?",
+    "How will the practical definition of a British business, which the Ministry of Defence is developing with industry, treat the UK arms of overseas groups?",
+]
+SPEND_SOURCES = [
+    (GOV["ide"], "International defence expenditure: 2026", "Ministry of Defence, 10 December 2026 (NATO estimates; not official statistics)"),
+    (GOV["regional"], "MOD regional expenditure with industry 2025/26", "Ministry of Defence, 24 September 2026"),
+    (GOV["tic"], "MOD trade, industry and contracts: 2026", "Ministry of Defence, 1 October 2026"),
+    (GOV["policy"], "UK Offset Policy", "Ministry of Defence (sections 2.1.1, 2.1.3 and 2.1.5, on UK-registered suppliers, the threshold, and treaties and collaborative programmes)"),
+    (GOV["offset_news"], "Defence contracts to prioritise British jobs and skills", "the UK Offset Policy announcement"),
+    (GOV["british_business"], "UK working on definition of a British business with industry", "UK Defence Journal, on a parliamentary answer"),
+]
+
+SPEND = f"""
+<section class="pagehead band" aria-labelledby="t">
+<div class="wrap">
+<p class="crumbs"><a href="index.html">Home</a> / <a href="papers.html">Policy papers</a></p>
+<h1 id="t">How much UK defence money goes abroad</h1>
+<p>Three Ministry of Defence statistics releases, published between September and December 2026, show how much the UK spends on defence, how much of it is spent with industry, and how much is spent outside the UK.</p>
+<div class="btns"><a class="btn p" href="#h-src">Sources</a><a class="btn s" href="uk-offset-policy.html">The UK Offset Policy in brief</a></div>
+</div>
+</section>
+
+<section class="band sec" aria-labelledby="h-num">
+<div class="wrap split">
+<h2 id="h-num">The headline numbers</h2>
+<dl class="ruled short">
+{"".join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in SPEND_HEADLINE)}
+</dl>
+</div>
+</section>
+
+<section class="band sec" aria-labelledby="h-abroad">
+<div class="wrap split">
+<div><h2 id="h-abroad">Where the overseas money goes</h2><p class="intro">Ministry of Defence figures for 2025/26.</p></div>
+<dl class="ruled short">
+{"".join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in SPEND_ABROAD)}
+</dl>
+</div>
+</section>
+
+<section class="band sec" aria-labelledby="h-count">
+<div class="wrap split">
+<h2 id="h-count">How it is counted</h2>
+<div>
+<p>The Ministry of Defence records its spending with industry by where the work is done, not by who owns the company. Work carried out in the UK by the British arms of overseas groups therefore counts as UK spending.</p>
+<p>Not all of the money spent abroad can carry an Offset obligation. The <a href="{GOV['policy']}">UK Offset Policy</a> normally applies to overseas contracts of £50 million or more, and not where workshare is already governed by a treaty or other government-to-government arrangement, as with collaborative programmes such as F-35 and AUKUS.</p>
+<p>The NATO figures are estimates in US dollars at 2026 prices and are not official statistics. The Ministry of Defence's figures are rounded, so totals may not add up exactly.</p>
+</div>
+</div>
+</section>
+
+<section class="band sec" aria-labelledby="h-conc">
+<div class="wrap split">
+<div><h2 id="h-conc">Where the money is concentrated</h2><p class="intro">Ministry of Defence figures for 2025/26.</p></div>
+<dl class="ruled short">
+{"".join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in SPEND_CONC)}
+</dl>
+</div>
+</section>
+
+<section class="band sec" aria-labelledby="h-offset">
+<div class="wrap split">
+<h2 id="h-offset">What it means for Offset</h2>
+<div>
+<p>Part of the money spent abroad is what Offset is aimed at, and the budget is rising. That raises questions UK-NOC members may want to discuss:</p>
+<ul class="list">
+{"".join(f'<li>{q}</li>' for q in SPEND_QUESTIONS)}
+</ul>
+</div>
+</div>
+</section>
+
+<section class="band sec" aria-labelledby="h-src">
+<div class="wrap split">
+<h2 id="h-src">Sources</h2>
+<div>
+<ul class="list">
+{"".join(f'<li><a href="{u}">{t}</a>, {d}</li>' for u, t, d in SPEND_SOURCES)}
+</ul>
+<div class="callout"><p><strong>A plain-English summary, not legal or investment advice.</strong> The publications on GOV.UK are the authority.</p>{OGL_LINE}</div>
+</div>
+</div>
+</section>
+
+<section class="band tint" aria-labelledby="h-talk2">
+<div class="wrap split">
+<h2 id="h-talk2">Talk it through</h2>
+<div><p>Discuss what these numbers mean for Offset with others working on it at UK-NOC meetings.</p><div class="btns"><a class="btn d" href="index.html#register">Register your interest</a></div></div>
+</div>
+</section>
+"""
+
 # --------------------------------------------------------------- papers page
 PAPERS = [
     ("UK Offset", [
@@ -1122,6 +1241,9 @@ PAPERS = [
         ("The Defence Finance and Investment Strategy", "dfis", "Ministry of Defence, 1 December 2026",
          "How the Government will draw private finance and investment into UK defence, alongside public spending.",
          ("The Defence Finance and Investment Strategy in brief", "defence-finance-strategy.html")),
+        ("International defence expenditure: 2026", "ide", "Ministry of Defence, 10 December 2026",
+         "NATO countries' defence spending in 2026, including the UK's share of GDP, its ranking and its spending on equipment.",
+         ("How much UK defence money goes abroad", "uk-defence-spending.html")),
         ("Defence Early Market Engagement Playbook", "eme", "Ministry of Defence, 8 December 2026",
          "How Defence will involve industry in shaping capability problems before it sets requirements or launches competitions.",
          ("The Early Market Engagement Playbook in brief", "early-market-engagement.html")),
@@ -1209,7 +1331,7 @@ if __name__ == "__main__":
     (OUT / "CNAME").write_text("nationaloffsetcouncil.uk\n", encoding="utf-8")
     (OUT / "robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: https://nationaloffsetcouncil.uk/sitemap.xml\n", encoding="utf-8")
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        + "".join(f"  <url><loc>https://nationaloffsetcouncil.uk/{u}</loc></url>\n" for u in ("", "updates.html", "news.html", "uk-offset-policy.html", "offset-green-book.html", "defence-finance-strategy.html", "early-market-engagement.html", "papers.html"))
+        + "".join(f"  <url><loc>https://nationaloffsetcouncil.uk/{u}</loc></url>\n" for u in ("", "updates.html", "news.html", "uk-offset-policy.html", "offset-green-book.html", "defence-finance-strategy.html", "early-market-engagement.html", "uk-defence-spending.html", "papers.html"))
         + "</urlset>\n", encoding="utf-8")
     page("uk-offset-policy.html", "The UK Offset Policy in brief | UK-NOC",
          "The main points of the UK Offset Policy published by the Ministry of Defence on 30 October 2026.", POLICY)
@@ -1217,6 +1339,8 @@ if __name__ == "__main__":
          "How HM Treasury's Green Book principles are expected to shape the value of UK Offset projects.", GREEN)
     page("defence-finance-strategy.html", "The Defence Finance and Investment Strategy in brief | UK-NOC",
          "The main points of the Defence Finance and Investment Strategy published by the Ministry of Defence on 1 December 2026, and what it may mean for Offset.", DFIS)
+    page("uk-defence-spending.html", "How much UK defence money goes abroad | UK-NOC",
+         "UK defence spending in numbers from three Ministry of Defence statistics releases: 2.56% of GDP in 2026, £40.4 billion spent with industry in 2025/26 and about 15% of it outside the UK, and what it may mean for Offset.", SPEND)
     page("early-market-engagement.html", "The Early Market Engagement Playbook in brief | UK-NOC",
          "The main points of the Early Market Engagement Playbook published by the Ministry of Defence on 8 December 2026: how industry can help shape problems before requirements are set, and what it may mean for Offset.", EME)
     page("papers.html", "Policy papers | UK-NOC",
